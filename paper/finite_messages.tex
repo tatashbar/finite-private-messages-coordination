@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+% finite_messages.tex -- "When Do Finitely Many Private Messages Suffice? Exact Implementation and Bounded Approximation in Coordination Games".
+% pdflatex only, three passes.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={When Do Finitely Many Private Messages Suffice? Exact Implementation and Bounded Approximation in Coordination Games},pdfauthor={Tohid Atashbar}]{hyperref}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\TV}{\operatorname{TV}}
+
+\title{When Do Finitely Many Private Messages Suffice?\\ Exact Implementation and Bounded Approximation in Coordination Games}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In finite binary-action supermodular games, an outcome can be exactly implementable in the smallest equilibrium, approximable with one fixed finite alphabet, or approximable only with an unbounded alphabet. We give tests for all three questions that run in time polynomial in the size of the explicit rational payoff table, which lists one gain for each state, player and set of opponents; no common dominance state is assumed. The method represents a private information structure as mass moving over subsets of players who have adopted. A strict activation requires positive payoff support from the same player's batch, not from a different player's move. A synchronized auxiliary transport captures bounded approximation, and maximal reachable support yields a single projected polytope for unrestricted approximation. The tests also decide whether an optimal objective value is attained or only approached. Polynomial decision does not imply a short explicit scheme: a fixed two-player game has exact targets of bit length $O(B)$ whose implementations need a number of message values of order $2^B$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} information design; smallest equilibrium; binary-action supermodular games; finite signal structures; decision procedures; continuous Petri nets.
+
+\noindent\textbf{JEL codes:} C72, D82, D83.
+
+\section{Introduction}
+A designer trying to coordinate players through private information faces three different questions. Does some finite signal structure produce the desired law exactly in the smallest equilibrium? If exact implementation fails, can one fixed finite alphabet approximate the law arbitrarily closely? Or does the number of messages have to grow as the error shrinks? A theorem describing the closure of implementable laws does not generally distinguish these possibilities.
+
+We give a polynomial-time decision procedure for each question when the state space is finite, payoffs and target constraints are rational, and the payoff table is supplied explicitly. The result allows arbitrary correlated private signals and does not assume a state where adoption is strictly dominant for everyone. The tests apply to a target law and to the intersection of implementable laws with a specified rational polytope. In particular, the designer may ask whether an optimal value is exactly attained by \emph{some} law, not whether a particular optimal law is attained.
+
+The proof uses a representation of higher-order beliefs as successive transfers of probability. A type activates when its weighted combined gain is positive. At the level of mass transport, one activated type can move different real events at different states and at different predecessor sets. Positive and negative contributions can offset within the batch, but a positive gain for a different actor cannot certify the type. This constraint is the main difference from an ordinary continuous reachability problem. A second copy of the probability distribution then distinguishes bounded approximation from exact implementation: the target copy can have weak gains, while an actual strict copy follows the very same activation word.
+
+\section{Related literature}\label{sec:lit}
+Morris, Oyama, and Takahashi \cite{mot} maintain a dominance-state assumption and show that the
+closure of the set of smallest-equilibrium implementable outcomes is described by consistency,
+obedience and sequential obedience (their Theorem 1); their information structures have
+countably many types. Their sufficient condition for exact implementation (Theorem A.1(2)) asks
+for strict sequential obedience and a positive all-high atom at the dominance state, and their
+Supplemental Appendix B.2.7 shows that the atom cannot be dropped. Appendix B.2.6 relaxes the
+assumption to sequential dominance states (Proposition B.6) and observes that players who cannot
+be reached by such a sequence never adopt; Appendix B.2.5 treats uncountable type spaces; and
+Section 6.5 with Appendix B.2.4 discusses finite information structures and leaves open the
+smallest number of types needed for a given outcome. The absence of a single common dominance
+state is therefore not by itself our distinction. Mathevet, Perego, and Taneva \cite{mpt} solve a coordination example by choosing higher-order beliefs, while Li, Song, and Zhao \cite{lsz} characterize optimal finite-signal policies and their limit in a continuum regime-change model. Our focus is the decision problem for the exact, bounded-limit, and unrestricted-limit sets in the finite-player explicit model. This complements the quantitative alphabet-size bounds in the companion paper \cite{rates}; it does not solve optimization at a prescribed cap for arbitrary numbers of players.
+
+Fraca and Haddad \cite{fh} give a marking-equation and forward/backward support characterization of continuous Petri-net reachability. Blondin et al.\ \cite{bfhh} develop its logical formulation, and subsequent work treats reachability between sets of markings given as polytopes \cite{be}. Our contribution is the game-to-transport representation, the strict same-player batching rule, and the synchronized test for bounded approximation. We use, rather than replace, the continuous-reachability idea that a positive-support prefix and suffix can finance small steps along an interpolated path.
+
+\section{Game, alphabet, and activation}
+There are $n$ players, actions $0$ and $1$, states $\theta\in\Theta$ with fixed prior $\mu$, and gain $d_i(S,\theta)$ to player $i$ from adopting when the set $S$ of opponents has adopted. Assume $d_i(S,\theta)$ is nondecreasing in $S$. A finite scheme is a joint law of the state and a private label for each player, retaining the prior. The alphabet counts all observed information, including any common label.
+
+Start every type at zero. Activate a type when its probability-weighted gain against the already active opponent types is strictly positive. Once activated it stays willing to adopt. A legal exhaustive order stops at the smallest equilibrium: each activation is forced in any equilibrium by monotonicity, and ties among inactive types can remain at zero. Simultaneous activations can be serialized because earlier additional adoption can only help.
+
+Write $\nu(\theta,A)$ for the state and final adopter-set law. An inactive label must have nonpositive gain against the final opponent actions. Pooling all low labels of player $i$ yields the equivalent aggregate necessary condition
+\begin{equation}\label{eq:lo}
+ \sum_{\theta,A:\,i\notin A} \nu(\theta,A)d_i(A,\theta)\leq 0.
+\end{equation}
+Pooling changes no actions at any point in the order. A \emph{table} is a finite scheme $P$ on $\Theta\times\prod_iT_i$ together with a choice, for every
+player, of which labels are \emph{high}, all other labels of that player being pooled into one
+\emph{low} label, and a linear order $\ell_1,\dots,\ell_T$ of all high labels. Let $i_t$ be the
+owner of $\ell_t$. The \emph{activation gain} of $\ell_t$ is
+\[
+ g_t(P)=\sum_{\theta,\,t_{-i_t}}P(\theta,\ell_t,t_{-i_t})\,
+        d_{i_t}\bigl(S_t(t_{-i_t}),\theta\bigr),\qquad
+ S_t(t_{-i})=\{j\neq i:\ t_j\in\{\ell_1,\dots,\ell_{t-1}\}\}.
+\]
+The table is \emph{strict} if $g_t(P)>0$ for all $t$ and \emph{weak} if $g_t(P)\ge 0$ for all $t$;
+a weak table may contain high labels of probability zero. The \emph{law} of a table is the law
+$\nu$ of the state and of the set of players who hold a high label. A weak table is not by itself
+an equilibrium implementation. If the table is strict and $\nu$ satisfies \eqref{eq:lo}, then, by
+induction along the order, every high label is activated, the pooled low labels have nonpositive
+gain against all high labels, and $\nu$ is the law of the smallest equilibrium of $P$. Conversely
+every finite scheme, after pooling its low labels and listing its activations in a legal order,
+is a strict table whose law satisfies \eqref{eq:lo}.
+
+Let $\mathcal E$ be the set of smallest-equilibrium laws of finite schemes. Let $\mathcal B$ be
+the set of laws $\nu$ for which there are an integer $K$ and finite schemes $P_1,P_2,\dots$, each
+with at most $K$ labels per player, whose smallest-equilibrium laws converge to $\nu$. Let
+$\mathcal L=\overline{\mathcal E}$ be the closure in total variation. Thus
+$\mathcal E\subseteq\mathcal B\subseteq\mathcal L$. The integer $K$ is not part of the input.
+
+\section{Probability transport and incentives}\label{sec:transport}
+For each $(\theta,A)$ make places $(\theta,A,S)$, indexed by $S\subseteq A$. Initially $\nu(\theta,A)$ is at $S=\varnothing$, and finally it is at $S=A$. A vector of masses on the places is a \emph{marking}; we write $m_0(\nu)$ and $m_1(\nu)$ for these initial and final markings. An edge of player $i\in A\setminus S$ moves mass from $S$ to $S\cup\{i\}$ and has gain $c_e=d_i(S,\theta)$. An $i$-batch moves a nonnegative vector $x$ along $i$-edges; the mass consumed at each place must be available at the start of the batch. The batch has gain $\sum_e c_e x_e$. The source and destination places of $i$-edges are disjoint, and a place has at most one outgoing $i$-edge. A strict or weak batch has, respectively, positive or nonnegative gain.
+
+A table yields a transport: at each label, advance the realizations that receive it. Conversely, a finite transport produces a real joint law. Begin with the target atom masses and split the waiting mass at each place as batches are executed. Name each batch with a new label of its player. Whenever a trajectory advances, give it that label. The trajectory receives at most one active label per player, because an edge adds that player only once. At the end give every omitted player that player's pooled low label. This trajectory law has the designated prior and outcome. The gain at a label in its eventual joint distribution equals the gain of its transport batch: the earlier rivals in that realization are precisely the players in the source subset. No public stages or random signal about the transport index need be observed in play. The construction is a way of defining one joint private-signal law.
+
+For each player, enumerate a finite list of nonnegative elementary vectors, called rays here:
+\begin{itemize}
+ \item a singleton unit on an edge of nonnegative gain;
+ \item for a positive edge $e$ and a negative edge $f$, a vector placing $-c_f$ on $e$ and $c_e$ on $f$.
+\end{itemize}
+These generate all nonnegative edge vectors with nonnegative total gain: negative contributions can be paired against sufficient positive contributions, leaving nonnegative unpaired gain. The second type of ray has gain zero. A strict vector uses at least one positive singleton in any such decomposition. Normalize each ray so the total mass it moves is one. Write $\mathrm{Pre}_r,\mathrm{Post}_r$ for its withdrawals and deposits, and $C_r=\mathrm{Post}_r-\mathrm{Pre}_r$ for its net change. Every use of a unit-normalized ray increases the total weighted height $\sum_{\theta,A,S}|S|\,m(\theta,A,S)$ by one. Total ray use is at most $n$ per copy, since the total ray use equals the expected number of adopters.
+
+\section{Reachability with strict activation}\label{sec:reach}
+For an edge vector $x\ge 0$ write $\mathrm{Pre}\,x$ and $\mathrm{Post}\,x$ for the mass it
+withdraws from and deposits at each place. A \emph{transport} from a marking $m^0$ is a finite
+sequence $(i_1,x^1),\dots,(i_T,x^T)$ in which $x^t\ge 0$ is supported on $i_t$-edges and, with
+$m^t=m^{t-1}-\mathrm{Pre}\,x^t+\mathrm{Post}\,x^t$, every batch is legal:
+$\mathrm{Pre}\,x^t\le m^{t-1}$. It is \emph{strict} if $\sum_e c_ex^t_e>0$ for all $t$ and
+\emph{weak} if $\sum_e c_ex^t_e\ge 0$ for all $t$. A \emph{synchronized pair} is a weak transport
+$(i_t,y^t)_{t\le T}$ on one copy of the places and a strict transport $(i_t,x^t)_{t\le T}$ on a
+second copy, with the same length and the same actors $i_1,\dots,i_T$; some $y^t$ may be zero.
+The two copies share nothing else. In the one-copy case below, the single copy is the strict copy.
+
+\emph{Support tests.} Let $R$ be a set of rays (of one copy, or of both copies) and $M_0$ a set
+of places. Put $M=M_0$ and repeat until nothing changes: if a ray $r\in R$ of player $i$ has all
+its input places in $M$, and some positive singleton $s\in R$ of the same player $i$ in the strict
+copy has its input place in $M$ (possibly $s=r$), record $r$ and add the output places of $r$ to
+$M$. Write $\mathrm{Fwd}(R,M_0)$ for the set of recorded rays. $\mathrm{Bwd}(R,M_1)$ is defined in
+the same way after exchanging the input and the output places of every ray. Both sets are
+nondecreasing in $R$ and in the starting set.
+
+\begin{lemma}[Strict support test]\label{lem:support}
+Let $m_0,m_1$ be markings of one copy (respectively of two copies). There is a strict transport
+(respectively a synchronized pair) from $m_0$ to $m_1$ if and only if there are ray totals
+$q_r\ge 0$ with
+\begin{equation}\label{eq:balance}
+ m_1=m_0+\sum_r C_rq_r
+\end{equation}
+such that, for $R=\{r:q_r>0\}$,
+\[
+ \mathrm{Fwd}(R,\operatorname{supp}m_0)=R=\mathrm{Bwd}(R,\operatorname{supp}m_1).
+\]
+\end{lemma}
+\begin{proof}
+\emph{Necessity.} Decompose every batch into rays of its actor with positive coefficients and let
+$q$ be the total; \eqref{eq:balance} is the sum of the changes. A strict batch has positive gain,
+so its decomposition contains a positive singleton $s_t$ of its actor. Forward: by induction on
+$t$, all places of $\operatorname{supp}m^{t-1}$ are marked and all rays of batches $1,\dots,t-1$
+are recorded. The input places of the rays of batch $t$, and of $s_t$, lie in
+$\operatorname{supp}\mathrm{Pre}\,x^t\subseteq\operatorname{supp}m^{t-1}$, so these rays are
+recorded, and $\operatorname{supp}m^t$ is contained in $\operatorname{supp}m^{t-1}$ together with
+their output places. Backward: by downward induction all places of $\operatorname{supp}m^t$ are
+marked. An $i$-edge never leaves a place that an $i$-edge enters, so batch $t$ does not withdraw
+from its own output places and $\mathrm{Post}\,x^t\le m^t$; hence the output places of the rays of
+batch $t$, and of $s_t$, are marked, the rays are recorded, and $\operatorname{supp}m^{t-1}$ is
+contained in $\operatorname{supp}m^t$ together with their input places.
+
+\emph{Sufficiency.} Let $\mathrm{In}$ and $\mathrm{Out}$ be the sets of input and of output places
+of the rays in $R$. Because every ray of $R$ is recorded in both tests,
+\[
+ \mathrm{In}\subseteq\operatorname{supp}m_0\cup\mathrm{Out},\qquad
+ \mathrm{Out}\subseteq\operatorname{supp}m_1\cup\mathrm{In}.
+\]
+
+\emph{Step 1.} Let $r_1,\dots,r_k$ be the rays of $R$ in the order in which the forward test
+records them, with sponsors $s_1,\dots,s_k$. Starting from $m_0$, execute for $j=1,\dots,k$ the
+batch of the common owner of $r_j$ and $s_j$ that moves $a_jr_j+a_j's_j$, each copy receiving its
+own part, with $a_j,a_j'>0$ so small that every place that is positive before the batch remains
+positive. By induction the marking before step $j$ is positive on every place marked by the test
+so far, so the batch is legal; in the strict copy it contains $s_j$ and has positive gain; in the
+weak copy it has nonnegative gain. The marking $m_0'$ reached is positive on
+$\operatorname{supp}m_0\cup\mathrm{Out}\supseteq\mathrm{In}\cup\mathrm{Out}$. Let $f_r$ be the
+total amount of ray $r$ used.
+
+\emph{Step 2.} Do the same from $m_1$ with the backward test and every ray run backwards: a
+backward step from a marking $m$ with a batch $x$ needs $\mathrm{Post}\,x\le m$ and leads to
+$m-\mathrm{Post}\,x+\mathrm{Pre}\,x$. This gives $m_1'$, positive on
+$\operatorname{supp}m_1\cup\mathrm{In}\supseteq\mathrm{In}\cup\mathrm{Out}$, and totals $g_r$.
+Read in the opposite order, each backward step is a legal batch: it starts from
+$m-\mathrm{Post}\,x+\mathrm{Pre}\,x\ge\mathrm{Pre}\,x$. Choose all amounts so that
+$f_r+g_r<q_r/2$. Then $q'=q-f-g$ is positive on $R$ and $m_1'=m_0'+\sum_rC_rq'_r$.
+
+\emph{Step 3.} Let $w(p)=\sum_rq'_r\,\mathrm{Pre}_r(p)$ and choose an integer $N$ with
+$w(p)/N<\min\{m_0'(p),m_1'(p)\}$ for every $p\in\mathrm{In}$. For $k=1,\dots,N$, and for each
+player $i$ that owns a ray of $R$, in a fixed order, execute the batch
+$\sum_{r\in R\text{ of }i}(q'_r/N)\,r$. Every such player owns a positive singleton of $R$ in the
+strict copy, namely the sponsor of any of its rays, and $q'$ is positive on it; so the batch is
+strict in the strict copy and weak in the other. After $k$ blocks the marking is
+$m_0'+(k/N)(m_1'-m_0')\ge\min\{m_0',m_1'\}$. During a block the withdrawals at $p$ total
+$w(p)/N$, which is less than the mass at $p$ at the start of the block, and deposits only add;
+so every batch is legal in whatever order the players move.
+
+The forward prefix, the $N$ blocks and the backward prefix read in the opposite order form the
+required transport from $m_0$ to $m_1$. For rational data all amounts can be taken rational.
+\end{proof}
+
+\section{Decision procedures for the three sets}\label{sec:decide}
+\paragraph{Exact finite implementation.}
+Use one strict copy with initial and final markings derived from the target. Check the prior and lower obedience \eqref{eq:lo}, then apply Lemma~\ref{lem:support}. The same program can leave $\nu$ variable in a specified rational polytope. To avoid enumerating ray supports, start with all rays allowed. Solve \eqref{eq:balance}, the outcome constraints, and nonnegativity of the remaining $q_r$. If infeasible, reject. Otherwise find a feasible pair $(\nu,q)$ simultaneously positive at every profile and ray coordinate that can be positive in this linear system. This takes one linear program per coordinate and averaging of the positive witnesses. A coordinate of $\nu$ feeds both endpoint markings. Use these maximal positive supports in the two tests. If all positive rays are recorded in both directions, accept. Otherwise discard the rays that failed and repeat. At least one is discarded each time. A genuine witness can never lose a ray: its own supported profile and ray coordinates are among the maximal sets, and the support tests are monotone in both. If the algorithm accepts, Lemma~\ref{lem:support} supplies the required strict transport.
+
+\paragraph{Approximation with some fixed bound.}
+\begin{lemma}[Bounded approximation]\label{lem:bounded}
+A law $\nu$ belongs to $\mathcal B$ if and only if $\nu$ has the prior as its marginal, satisfies
+\eqref{eq:lo}, and there are a law $\nu'$ with the same two properties and a synchronized pair
+made of a weak transport from $m_0(\nu)$ to $m_1(\nu)$ and a strict transport from $m_0(\nu')$ to
+$m_1(\nu')$.
+\end{lemma}
+\begin{proof}
+\emph{Necessity.} Let $P_k$ have at most $K$ labels per player and laws $\nu_k\to\nu$. Name the
+labels $1,\dots,K$, pool the low labels of each player, and fix for each $k$ a legal exhaustive
+order of the high labels. There are finitely many pairs (sets of high labels, order), so along a
+subsequence the pair is constant, say with order $\ell_1,\dots,\ell_T$, and $P_k$ converges to a
+law $P$ on $\Theta\times\{1,\dots,K\}^n$. The activation gains and the gains of the low labels are
+linear in the joint law; hence $g_t(P)\ge 0$ for all $t$, the low labels of $P$ have nonpositive
+gain, and the law of the weak table $P$ is $\lim\nu_k=\nu$; in particular $\nu$ satisfies
+\eqref{eq:lo}. Moving at step $t$ the realizations that carry $\ell_t$ gives a weak transport for
+$\nu$ from $P$ (with a zero batch where $\ell_t$ has lost all its mass); any one member $P_k$ of the
+subsequence gives in the same way a strict transport for its law $\nu'=\nu_k$, with the same actors.
+
+\emph{Sufficiency.} Give the $t$-th batch of both transports the label $\ell_t$ of its actor and
+build the two joint laws $P$ (weak) and $P'$ (strict) as in Section 4. For $0<\delta<1$ let
+$P_\delta=(1-\delta)P+\delta P'$. Then $g_t(P_\delta)=(1-\delta)g_t(P)+\delta g_t(P')>0$ for all
+$t$, the low labels have nonpositive gain, and the prior is kept. So $P_\delta$ is a strict table
+satisfying \eqref{eq:lo}; its smallest-equilibrium law is $(1-\delta)\nu+\delta\nu'$, and it has
+at most $T+1$ labels per player for every $\delta$. Let $\delta\to0$.
+\end{proof}
+
+Use two copies. The weak copy has the requested target, or ranges over the requested target polytope. The strict copy ranges freely over outcome laws with the same prior and its own lower obedience. Apply the same pruning procedure, using the strict copy as the only source of positive sponsors. This membership test for $\mathcal B$ needs no common dominance state.
+
+\paragraph{Unrestricted approximation.}
+Run the one-copy exact test once, with the prior and lower obedience but without a target constraint. The set of exact laws is nonempty: full revelation gives a finite implementation of its induced smallest actions. The accepted witness $(\nu_*,q_*)$ is positive on every profile and ray coordinate appearing in any feasible exact finite transport at this fixed prior. It also has genuinely recordable support in both directions. Restrict the linear equations and nonnegativity constraints to those maximal profile and ray supports and retain the prior and \eqref{eq:lo}. The projection onto $\nu$ is exactly $\mathcal L$.
+
+For necessity, any convergent sequence of exact laws has ray witnesses in those supports. Since the height increase bounds the normalized ray totals by $n$, pass to a convergent subsequence of the ray vectors. Its limit satisfies the restricted linear equations. For sufficiency, mix any pair satisfying those equations with a positive weight on $(\nu_*,q_*)$. The mixture has precisely the maximal supports already verified in both directions. It therefore has a strict finite implementation, and tends in law to the original pair's projection as the weight goes to zero. This proof also shows that every law in the relative interior of $\mathcal L$ is in $\mathcal E$: extend the segment from $\nu_*$ through the interior law by a short distance inside the polytope, and express the law as a positive mixture with $\nu_*$.
+
+\begin{theorem}[Three polynomial decision problems]\label{thm:decide}
+For finite binary-action supermodular games with rational explicit payoff tables and rational priors, each of $\mathcal E$, $\mathcal B$, and $\mathcal L$ has a membership test that runs in time polynomial in the size of the explicit rational payoff table (which has $|\Theta|\,n\,2^{n-1}$ entries), the prior, and the target or the inequalities that describe the polytope. Each test also decides whether the corresponding set intersects a given rationally described polytope of outcome laws. The set $\mathcal L$ is one rational projected polytope. No common dominance state is required.
+\end{theorem}
+\begin{proof}
+The input consists of the $|\Theta|\,n\,2^{n-1}$ rational gains, the prior, and the target or a
+list of rational linear inequalities describing the polytope; let $s$ be its size. One copy has
+$|\Theta|3^n$ places and $|\Theta|\,n\,3^{n-1}$ edges, and at most
+$|\Theta|\,n\,3^{n-1}+n(|\Theta|3^{n-1})^2$ rays. Since $3^n=(2^n)^{\log_23}$, these numbers are
+bounded by a polynomial in $s$; two copies double them. Ray coefficients are rational of
+polynomial bit length. A maximal support is found with one linear program per coordinate: a
+coordinate can be positive on the feasible set if and only if its maximum is positive, and the
+average of the maximizers is positive on all such coordinates. No strict inequality enters a
+linear program. Each support test is a monotone closure with at most one pass per ray. Each
+pruning pass removes a ray, so there are at most one pass per ray plus a final pass. By the
+invariance argument given above, the procedure accepts if and only if the hypothesis of
+Lemma~\ref{lem:support} can be met; by Section 4 and Lemma~\ref{lem:bounded} this decides
+$\mathcal E$ and $\mathcal B$, also over a polytope of laws. For $\mathcal L$ one pruning run
+gives the maximal supports and membership is one further linear program. Linear programs with
+rational data are solvable in polynomial time \cite{khachiyan}.
+\end{proof}
+
+\paragraph{Arbitrary measurable signals.}
+Allowing infinite or measurable type spaces does not enlarge $\mathcal L$. Iterate the lowest best-response map from all low on a countable round-robin schedule. Conditional bounded monotone convergence implies that the limit is the smallest equilibrium. This iteration, for measurable type spaces, is the one in \cite[Supplemental Appendix B.2.5]{mot}. For every player, pool all types activating at each of the first $H$ rounds into one label for that round. Pool eventual high types activating later into one further high label; pool genuine final low types separately. Each early label has strictly positive average gain against the earlier round labels. A late label activating ahead of this plan only helps that conclusion. Conversely a low label remains nonpositive even if every eventual high label is active, by final obedience and complementarity. Thus the new smallest equilibrium can differ from the old only on realizations involving an eventual high type whose activation was after $H$. Their probability vanishes as $H$ increases. This construction does not use a dominance state.
+
+\paragraph{Optimal values.}
+\begin{proposition}[Attained or only approached]\label{prop:opt}
+Let $w$ be a rational linear objective on laws and $v^*=\max_{\nu\in\mathcal L}w\cdot\nu$, which
+is the supremum of $w$ over all finite schemes, and let $F=\{\nu\in\mathcal L:w\cdot\nu=v^*\}$.
+Then $v^*$ is attained by a finite scheme if and only if $\mathcal E\cap F\neq\varnothing$; there
+are an integer $K$ and schemes with at most $K$ labels per player whose values converge to $v^*$
+if and only if $\mathcal B\cap F\neq\varnothing$. Both conditions, and $v^*$, are computable in
+polynomial time by Theorem~\ref{thm:decide}.
+\end{proposition}
+\begin{proof}
+$\mathcal L$ is a polytope and $\mathcal L=\overline{\mathcal E}$, which gives the first
+sentence and the first equivalence. If schemes with at most $K$ labels have values tending to
+$v^*$, a subsequence of their laws converges, by compactness, to a law in $\mathcal B\cap F$.
+Conversely a law in $\mathcal B\cap F$ is a limit of laws of schemes with a common bound, and $w$
+is continuous.
+\end{proof}
+ For an objective increasing in the actions state by state, the smallest equilibrium is indeed the worst equilibrium for that objective. The tests themselves concern the law under the smallest equilibrium and need not assume objective monotonicity.
+
+\section{Alphabet bounds without common dominance}\label{sec:rate}
+\begin{theorem}[Uniform rate]\label{thm:rate}
+For a fixed game and prior as in Theorem~\ref{thm:decide}, there is a constant $C$ such that every $\nu\in\mathcal L$ is within $\varepsilon$ in total variation of the smallest-equilibrium law of a finite scheme with at most $C/\varepsilon$ labels per player, for $0<\varepsilon<1$. No common dominance state is needed.
+\end{theorem}
+\begin{proof}
+Fix the maximal strict witness $(\nu_*,q_*)$. Perform the small forward and reverse prefixes in the proof of Lemma~\ref{lem:support} once for this witness; write $f,r$ for their total ray vectors. Use jointly less than half of each positive $q_{*,j}$. After the prefixes there is some fixed $\eta>0$ such that both endpoint inventories at every touched place are at least $\eta$. If no ray is used in the maximal witness all attainable laws are all-low and the claim is immediate.
+
+For target $\nu$ take a ray vector $q$ supplied by the unrestricted test. Mix both with the maximal witness with weight $\delta=\varepsilon$. At the mixed endpoints execute the fixed witness prefixes scaled by $\delta$, leaving the target component of the marking untouched during these prefixes. Legality holds because the scaled witness component alone suffices. This leaves each touched place with at least $\delta\eta$ at both interpolation endpoints, and leaves a positive remaining total on each ray, including each needed strict sponsor. Normalization and the height bound give total remaining withdrawals at most $n$. Thus any integer $N>n/(\delta\eta)$ suffices for the interpolation blocks. Each block uses at most one label per player; the number of prefix labels is a fixed constant. Append the reversed suffix. The result implements exactly $(1-\delta)\nu+\delta\nu_*$, and the total variation error is at most $\delta$.
+\end{proof}
+
+The linear order is sharp over the full class, by the fixed two-player state-action target in \cite{rates}. The contribution here is that the same uniform rate holds when no common dominance state is present. The argument uses a strict maximal-support scheme in the actual fixed game, not a state added to the payoff table.
+
+\section{Examples and the cost of listing a scheme}\label{sec:examples}
+Consider two players and three states $G$, $M$, $C$ with probabilities $1/4,1/2,1/4$ (the game of \cite{rates} with $\rho=1$, whose coordination state is called $B$ there). In $G$ the gain is $+1$ and in $C$ it is $-1$, independent of the rival. In $M$ the gain is $-1$ against low and $+1$ against high. The target takes both players high in $M$ and both low otherwise. It is in $\mathcal L$, as shown by the alternating path construction in \cite{rates}, but is not in $\mathcal B$: the first batch of positive mass in a weak transport for this target has all its mass in $M$ at the all-low subset, where its gain is strictly negative. A target of the same kind, in a three-state game with equal probabilities and gains $-2$, $(-1,+2)$, $+1$, is the example of \cite[Supplemental Appendix B.2.7]{mot}, where it is shown not to be exactly implementable. Replacing the gain in $M$ with zero against either opponent action makes the same target weakly implementable with two labels per player but not exactly implementable. At a small positive mixture weight one can use mass in $G$ to make the high label strictly desirable. Finally, a one-state game with gain zero against low and positive against high has an all-high weak order, but its smallest equilibrium is always all-low; all-high is outside $\mathcal L$. This last example illustrates why a weak state equation without support checks is not enough.
+
+The distinction can occur even without a common dominance state. In a two-player example let $L,R,B$ have masses $1/4,1/4,1/2$. In $L$ player 1 always gains $+1$ and player 2 has gains $-1,+1$ as player 1 switches; in $R$ reverse the roles. In $B$ both have gains $-3,+1$. The all-high target is outside $\mathcal B$: in any weak table for the target, the two activation gains of a realization sum to at most $2$ in
+$L$ and in $R$ and to exactly $-2$ in $B$. With masses $1/4,1/4,1/2$ the sum of all activation
+gains is therefore at most $\tfrac14\cdot2+\tfrac14\cdot2-\tfrac12\cdot2=0$. As every gain of a
+weak table is nonnegative, every gain is zero. Yet the last positive-mass high type has gain $+1$ on every one of its realizations. This contradicts the requirement that every weak gain is nonnegative and their total is zero.
+
+The target belongs to $\mathcal L$. Put the $L$ and $R$ atoms on label pairs $(0,1)$ and $(1,0)$. For each $k=0,\ldots,H-1$ put $B$ mass $b_k$ equally on $(k,k+1)$ and $(k+1,k)$. For $0<\lambda<1$, choose
+\[
+ b_0=\lambda/6,\qquad b_1=\lambda(1/2+b_0)/3,\qquad
+ b_k=\lambda b_{k-1}/3\quad(k\ge2).
+\]
+Put the remaining $B$ mass on a pooled low tuple. At each round $k$ the real $B$ atom with one later label charges $3b_k/2$ to the earlier type; the previous edge credits $b_{k-1}/2$, with the $L$ or $R$ masses providing credit $1/4$ at each type's first two rounds. The strict inequalities hold by construction, and the last round has positive incoming mass. The $B$ mass on the path tends to $1/2$ as $H$ grows and $\lambda$ tends to one. This example has no state where both players independently want to adopt against all-low, yet a growing alphabet drives behavior toward full adoption.
+
+Polynomial-time decision is compatible with very large implementations.
+
+\begin{proposition}[Exact targets that need exponentially many labels]\label{prop:size}
+In the three-state game above, let $B\ge3$ be an integer, $s=2^{-B}$, and let $\nu_B$ put mass
+$s$ on both high and $1/4-s$ on both low in $G$, mass $1/2$ on both high in $M$, and mass $1/4$
+on both low in $C$. Then $\nu_B\in\mathcal E$: it is implemented by a scheme with $2^{B-2}+2$
+labels per player. Every finite scheme that implements $\nu_B$ gives some player more than
+$2^{B-3}+7/4$ labels.
+\end{proposition}
+\begin{proof}
+\emph{A scheme.} Let $J=2^{B-1}$, $T=J+2$, $c=(2-2s)/(3J+1)$, and
+\[
+ x_1=\frac s2,\qquad x_j=c\Bigl(1-\frac{j-2}{2J}\Bigr)\quad(2\le j\le J+1).
+\]
+Then $\sum_jx_j=\tfrac s2+c\,\tfrac{3J+1}{4}=\tfrac12$. Use high labels $\tau_1,\dots,\tau_T$, the
+odd ones for player 1 and the even ones for player 2, and one low label per player. Put mass $s$
+of state $G$ on the pair $(\tau_1,\tau_2)$, mass $x_j$ of state $M$ on $(\tau_j,\tau_{j+1})$ for
+$1\le j\le T-1$, and the remaining mass of $G$ and the whole of $C$ on the pair of low labels. In
+the order $\tau_1,\dots,\tau_T$ the activation gains are
+\[
+ s-x_1=\tfrac s2,\qquad s+x_1-x_2=\tfrac{3s}2-c,\qquad
+ x_{j-1}-x_j=\tfrac{c}{2J}\ (3\le j\le T-1),\qquad x_{T-1},
+\]
+all positive: $c<3s/2$ is equivalent to $4<9sJ+7s$, and $sJ=1/2$. Each low label has gain
+$(1/4-s)-1/4=-s<0$. So this is a strict table with law $\nu_B$ satisfying \eqref{eq:lo}, with
+$T/2+1=2^{B-2}+2$ labels per player.
+
+\emph{The bound.} Take a scheme with at most $K$ labels per player and law $\nu_B$. Each player
+has a low label, because both are low in $C$; so the number $T$ of high labels is at most $2K-2$,
+and $T\ge2$. List them in a legal order and multiply the activation gain of the label of rank $t$
+by $T-t$. The weighted sum is positive. A realization in $M$ (both high) gives $-1$ to its earlier
+label and $+1$ to its later one, so it contributes at most $-1$ per unit of mass. A realization in
+$G$ with both high contributes at most $(T-1)+(T-2)=2T-3$ per unit of mass. Hence
+$0<(2T-3)s-\tfrac12$, so $2^{B-1}<2T-3\le4K-7$.
+\end{proof}
+
+The cut inequality used here is the one behind the lower bound of \cite{rates}. The proposition
+is a bound on listing the labels, not on giving a succinct formula for the scheme, and the
+decision result does not optimize a prescribed label cap.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.2 (OpenAI) and Claude Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs, the first programs and the first draft were obtained mainly with Astra~6.2; Claude Fable~5.2 was used for the independent checks described below and for the corrections that came out of them. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Lemmas~\ref{lem:support} and~\ref{lem:bounded}, Theorems~\ref{thm:decide} and~\ref{thm:rate}, Propositions~\ref{prop:opt} and~\ref{prop:size}, the correspondence between tables and transports in Section~\ref{sec:transport} and the examples of Section~\ref{sec:examples} are proved in the text; the proofs contain no computer-assisted step. The paragraph on measurable signals in Section~\ref{sec:decide} gives the argument without the standard measure-theoretic details. Quoted and not proved here: that the first target of Section~\ref{sec:examples} lies in $\mathcal L$ and that the linear rate of Theorem~\ref{thm:rate} cannot be improved, both from the companion paper \cite{rates}; the polynomial-time solution of linear programs \cite{khachiyan}, on which the running time in Theorem~\ref{thm:decide} rests; and the results of the other works discussed in Section~\ref{sec:lit}. Every proof was derived again in a separate AI-assisted check; the proofs of Lemmas~\ref{lem:support} and~\ref{lem:bounded}, of Theorem~\ref{thm:decide} and of Proposition~\ref{prop:opt}, and the explicit scheme in Proposition~\ref{prop:size}, were written out in full there and are the ones given here. The three tests were implemented a second time from the text, in exact rational arithmetic, and run on about 650 targets in 103 random games with two or three players and two or three states, among them optimal faces of random objectives over $\mathcal L$, and in the game of \cite{rates} with $\rho=1$ and $\rho=2$. In the two-player games every verdict was also compared with an exhaustive search over all schemes with at most three labels per player. For about 300 targets accepted by the exact test the transport of Lemma~\ref{lem:support} was built and checked batch by batch, and for at least 31 of them it was turned into a joint signal law whose smallest equilibrium, computed directly, had exactly the target law. No verdict disagreed, and \texttt{decide\_implementation.py} gave the same three verdicts as the second implementation on 16 further targets. The programs listed below, written separately, repeat the comparison on 360 random two-player cases: no law with a known exact scheme was rejected, the three verdicts were always nested, the 108 signal laws built from accepted certificates had exactly the target law, and three accepted targets with no scheme of at most three labels were given exact schemes with four or five labels; the two implementations agreed on 42 further targets. The examples of Section~\ref{sec:examples} were reproduced; the scheme of Proposition~\ref{prop:size} was built for $B=3$ to $7$, with law $\nu_B$ and $2^{B-2}+2$ labels per player, and \texttt{exponential\_example.py} builds a path scheme of its own with law $\nu_B$ for $B=2$ to $12$, with $2^{B-2}+3$ labels per player; and the construction in the proof of Theorem~\ref{thm:rate} was carried out for $\delta=1/4$ to $1/64$ on two targets, where the number of labels per player times $\delta$ stayed below $100$. A variant of the support test in which a positive singleton of any player may sponsor a ray would accept a target outside $\mathcal L$ in a one-state game, so the same-player rule is needed. The references with a DOI were checked against the Crossref record on 11 December 2026. Of Morris, Oyama, and Takahashi we read the published article (Sections 1.1, 3.2 and 6.5, Appendices A.1 and A.2.1) and the supplement (Sections B.2.4 to B.2.7); the descriptions of the other works were checked against their abstracts. A keyword search of arXiv, the web and GitHub, and of the works citing Morris, Oyama, and Takahashi listed in OpenAlex, on 11 December 2026 found no earlier decision procedure for exact or bounded-alphabet smallest-equilibrium implementation and no earlier complexity result for it.
+
+\textbf{Limits:} Actions are binary, the games are supermodular and finite, schemes have finitely many messages, and the payoff table is given explicitly, so the running time is polynomial in a table whose size grows as $2^n$ in the number of players. The tests decide membership; they do not compute the least alphabet at a prescribed cap, and an accepted target may need a very large scheme (Proposition~\ref{prop:size}). The polynomial running time is proved, not measured: the programs use a simplex method in exact arithmetic, which is not polynomial in the worst case. The machine checks used games with two or three players; the exhaustive search over schemes covered two players and at most three labels per player, so beyond that size the rejections of the exact test rest on the proof alone. The test for $\mathcal B$ was checked through that search and through mixtures, without building synchronized pairs explicitly. The support characterization attributed to Fraca and Haddad was checked against their abstract only; Lemma~\ref{lem:support} has its own proof and does not use it. The citation of Khachiyan (1979) was not checked against a registry. The checks share the limits of AI-assisted checking, and the results have not yet been peer reviewed.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are written in Python~3 and are at \url{https://github.com/tatashbar/finite-private-messages-coordination}, in the folder \texttt{code}. They use only the standard library and exact rational arithmetic. \texttt{decide\_implementation.py} (about 10 minutes) implements the three tests of Section~\ref{sec:decide}: rays, maximal supports by one linear program per coordinate, solved by a simplex method in exact arithmetic, the sponsor rule in the strict copy, pruning, two copies for $\mathcal B$, and the restricted system for $\mathcal L$. It applies them to six targets in the games of Section~\ref{sec:examples} and checks the verdicts stated there. \texttt{check\_decisions\_independently.py} (about 1 minute) is a second program that uses a different criterion, which is not a result of this paper. It keeps only the edges of players who can ever adopt, namely those reached from the empty set by repeatedly adding a player who has a positive gain, in some state of positive probability, against the players already added; and in three modes it tests a one-copy transport with the sponsor rule, a one-copy transport without the sponsor rule, and the state equation \eqref{eq:balance} with lower obedience alone. It finds maximal supports by enumerating basic solutions. On four games of its own without a common dominance state it reproduces the verdicts yes/yes/yes, no/yes/yes, no/no/yes and no/no/no for the three modes, and for the first three it builds two-player signal laws and computes their smallest equilibrium directly. That its criterion agrees with $\mathcal E$, $\mathcal B$ and $\mathcal L$ in general is not proved here. The other programs come from the separate check: \texttt{three\_tests.py} implements the three tests again from the text, with the exact simplex method of \texttt{exact\_lp.py}; \texttt{small\_case\_search.py} searches all two-player schemes with at most $K$ labels per player; \texttt{equilibrium.py} computes the smallest equilibrium of an explicit signal law; and \texttt{scheme\_from\_certificate.py} builds a signal law for an accepted target along the proof of Lemma~\ref{lem:support}. They are used by \texttt{random\_comparison.py} (random games, compared with the search and with laws of random schemes), \texttt{compare\_with\_decide\_implementation.py} and \texttt{compare\_with\_independent\_checks.py} (comparisons with the two programs above), \texttt{fixtures\_and\_three\_state\_family.py} (the targets of those two programs and the game of \cite{rates} with $\rho=1/2,1,2$), \texttt{section8\_examples.py} (the examples of Section~\ref{sec:examples}), \texttt{exponential\_example.py} (a path scheme for the targets of Proposition~\ref{prop:size} up to $B=12$) and \texttt{alternating\_path\_search.py} (a search over alternating activation orders with many labels). The file \texttt{code/README.md} gives the command and the run time of each program and what it checks; the saved outputs are in \texttt{code/outputs}. The proofs establish the results; the programs check concrete instances.\par}
+
+\begin{thebibliography}{99}
+\bibitem{mot} Morris, S., D. Oyama, and S. Takahashi (2024). Implementation via Information Design in Binary-Action Supermodular Games. \emph{Econometrica} 92(3), 775--813. \href{https://doi.org/10.3982/ECTA19149}{doi:10.3982/ECTA19149}.
+\bibitem{mpt} Mathevet, L., J. Perego, and I. Taneva (2020). On Information Design in Games. \emph{Journal of Political Economy} 128(4), 1370--1404. \href{https://doi.org/10.1086/705332}{doi:10.1086/705332}.
+\bibitem{lsz} Li, F., Y. Song, and M. Zhao (2023). Global Manipulation by Local Obfuscation. \emph{Journal of Economic Theory} 207, 105575. \href{https://doi.org/10.1016/j.jet.2022.105575}{doi:10.1016/j.jet.2022.105575}.
+\bibitem{rates} Atashbar, T. (2026). How Many Private Messages Does Coordination Require? A Sharp Rate for Implementation in the Smallest Equilibrium. \emph{Zenodo}. \href{https://doi.org/10.5281/zenodo.25105024}{doi:10.5281/zenodo.25105024}.
+\bibitem{fh} Fraca, E., and S. Haddad (2015). Complexity Analysis of Continuous Petri Nets. \emph{Fundamenta Informaticae} 137(1), 1--28. \href{https://doi.org/10.3233/FI-2015-1168}{doi:10.3233/FI-2015-1168}.
+\bibitem{bfhh} Blondin, M., A. Finkel, C. Haase, and S. Haddad (2017). The Logical View on Continuous Petri Nets. \emph{ACM Transactions on Computational Logic} 18(3), 1--28. \href{https://doi.org/10.1145/3105908}{doi:10.1145/3105908}.
+\bibitem{be} Blondin, M., and J. Esparza (2024). Separators in Continuous Petri Nets. \emph{Logical Methods in Computer Science} 20(1):15. \href{https://doi.org/10.46298/lmcs-20(1:15)2024}{doi:10.46298/lmcs-20(1:15)2024}.
+\bibitem{khachiyan} Khachiyan, L. G. (1979). A Polynomial Algorithm in Linear Programming.
+\emph{Soviet Mathematics Doklady} 20, 191--194.
+\end{thebibliography}
+\end{document}

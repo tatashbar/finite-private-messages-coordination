@@ -1,0 +1,11 @@
+$ python3 -I check_decisions_independently.py
+exact, no common dominance: YES/YES/YES
+  strict/weak (max support, forward, reverse): [(5, 5, 5)] [(5, 5, 5)]
+bounded only, no common dominance: NO/YES/YES
+  strict/weak (max support, forward, reverse): [(1, 0, 0)] [(1, 1, 1)]
+unrestricted only, no common dominance: NO/NO/YES
+  strict/weak (max support, forward, reverse): [(4, 0, 0)] [(4, 4, 0)]
+unseedable zero game: NO/NO/NO
+  strict/weak (max support, forward, reverse): [] []
+Independent fixture check PASS
+# exit status 0 ; run time 48 s

@@ -1,0 +1,12 @@
+$ python3 -I section8_examples.py
+1. L/R/B path scheme (labels 0..H per player, one pooled low tuple for remaining B mass)
+   lam        H   B-mass-on-path        TV-to-all-high   law=intended  strict-order
+   9/10       6   0.427894500000        7.211e-02        True          True
+   99/100     10  0.492522111940        7.478e-03        True          True
+   999/1000   14  0.499250168800        7.498e-04        True          True
+   9999/10000 18  0.499925001173        7.500e-05        True          True
+   (B mass on an infinite path at lam=1 equals 1/6 + (2/9)*(3/2) = 1/2)
+2. zero middle gain: brute E_1..3: [False, False, False]  brute B_1, B_2: [False, True]
+3. critical (gain -1/+1): brute E_1..3: [False, False, False]  brute B_1..3: [False, False, False]
+time 10.6s
+# exit status 0 ; run time 43 s

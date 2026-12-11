@@ -1,0 +1,63 @@
+{
+  "title": "When Do Finitely Many Private Messages Suffice? Exact Implementation and Bounded Approximation in Coordination Games",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-11",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>In finite binary-action supermodular games, an outcome can be exactly implementable in the smallest equilibrium, approximable with one fixed finite alphabet, or approximable only with an unbounded alphabet. We give tests for all three questions that run in time polynomial in the size of the explicit rational payoff table, which lists one gain for each state, player and set of opponents; no common dominance state is assumed. The method represents a private information structure as mass moving over subsets of players who have adopted. A strict activation requires positive payoff support from the same player's batch, not from a different player's move. A synchronized auxiliary transport captures bounded approximation, and maximal reachable support yields a single projected polytope for unrestricted approximation. The tests also decide whether an optimal objective value is attained or only approached. Polynomial decision does not imply a short explicit scheme: a fixed two-player game has exact targets of bit length O(B) whose implementations need a number of message values of order 2<sup>B</sup>.</p><p><strong>Status.</strong> Version v1.0, 11 December 2026. Not yet peer reviewed. The two lemmas, the two theorems, the two propositions and the examples are proved in the text; the proofs contain no computer-assisted step. Quoted and not proved here: that one example target lies in the closure and that the linear rate cannot be improved, both from the companion paper (Atashbar 2026, How Many Private Messages Does Coordination Require?), and the polynomial-time solution of linear programs. Every proof was derived again in a separate AI-assisted check. The three tests were implemented a second time from the text in exact rational arithmetic and run on about 650 targets in random games with two or three players; in two-player games every verdict was compared with an exhaustive search over all schemes with at most three labels per player, and for accepted targets explicit signal laws were built and their smallest equilibrium computed directly. No verdict disagreed. The work builds on Morris, Oyama and Takahashi (2024), whose characterization of the closure under a dominance-state assumption, sufficient condition for exact implementation and supplement (Appendices B.2.4 to B.2.7) are credited in the text. The programs and their saved outputs are at https://github.com/tatashbar/finite-private-messages-coordination, in the folder code/, whose README gives the command of each program and what it checks; the saved outputs are in code/outputs/.</p><p><strong>Limits.</strong> Binary actions, supermodular and finite games, finitely many messages. The payoff table is given explicitly, so the running time is polynomial in a table whose size grows as 2<sup>n</sup> in the number of players. The tests decide membership; they do not compute the least alphabet at a prescribed cap, and an accepted target may need a very large scheme. The polynomial running time is proved, not measured. The machine checks used games with two or three players, and the exhaustive search covered at most three labels per player. The checks share the limits of AI-assisted checking.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.2 (OpenAI) and Claude Fable 5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs, the first programs and the first draft were obtained mainly with Astra 6.2; Claude Fable 5.2 was used for the independent checks and for the corrections that came out of them. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "information design",
+    "smallest equilibrium",
+    "binary-action supermodular games",
+    "finite signal structures",
+    "decision procedures",
+    "continuous Petri nets",
+    "implementation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.3982/ECTA19149",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1086/705332",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jet.2022.105575",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3233/FI-2015-1168",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1145/3105908",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.46298/lmcs-20(1:15)2024",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25105024",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "v1.0"
+}

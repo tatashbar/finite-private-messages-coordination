@@ -1,0 +1,6 @@
+$ python3 -I alternating_path_search.py outputs/coordination_family_seed52.txt 17 10
+case 17 from coordination_family_seed52.txt target {('B', 0): Fraction(12, 49), ('B', 3): Fraction(16, 49), ('C', 0): Fraction(2, 7), ('G', 0): Fraction(3, 49), ('G', 1): Fraction(3, 49), ('G', 2): Fraction(1, 49)}
+K=2 labels/player: exact scheme found=False ; min TV over strict (gain>=1e-6) alternating schemes: LP 0.265307, recomputed 0.265307  (0.1s)
+K=3 labels/player: exact scheme found=False ; min TV over strict (gain>=1e-6) alternating schemes: LP 0.0278309, recomputed 0.0278309  (0.5s)
+K=4 labels/player: exact scheme found=True ; min TV over strict (gain>=1e-6) alternating schemes: LP 0, recomputed 0  (1.0s)
+# exit status 0 ; run time 2 s

@@ -1,0 +1,9 @@
+$ python3 -I decide_implementation.py
+target	 exact finite	 bounded approximation	 unrestricted approximation
+critical all B 	 no no yes
+state revelation 	 yes yes yes
+zero B gain 	 no yes yes
+distinct seed states: all adopt 	 no no yes
+no dominant seed: all adopt 	 no no no
+no dominant seed: all low 	 yes yes yes
+# exit status 0 ; run time 582 s

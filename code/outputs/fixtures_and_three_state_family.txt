@@ -1,0 +1,16 @@
+$ python3 -I fixtures_and_three_state_family.py
+critical all B (rho=1)                     E=no B=no L=yes   expected no/no/yes agrees
+state revelation                           E=yes B=yes L=yes   expected yes/yes/yes agrees
+zero B gain                                E=no B=yes L=yes   expected no/yes/yes agrees
+distinct seed states: all adopt            E=no B=no L=yes   expected no/no/yes agrees
+no dominant seed: all adopt                E=no B=no L=no   expected no/no/no agrees
+no dominant seed: all low                  E=yes B=yes L=yes   expected yes/yes/yes agrees
+exact, no common dominance                 E=yes B=yes L=yes   expected yes/yes/yes agrees
+bounded only, no common dominance          E=no B=yes L=yes   expected no/yes/yes agrees
+unrestricted only, no common dominance     E=no B=no L=yes   expected no/no/yes agrees
+unseedable zero game                       E=no B=no L=no   expected no/no/no agrees
+companion target, rho=1/2                  E=no B=no L=no   expected no/no/no agrees
+companion target, rho=1                    E=no B=no L=yes   expected no/no/yes agrees
+companion target, rho=2                    E=no B=no L=yes   expected no/no/yes agrees
+fixtures differing: 0  time 263.3s
+# exit status 0 ; run time 292 s
