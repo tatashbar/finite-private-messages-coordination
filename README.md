@@ -4,6 +4,8 @@ Tohid Atashbar. Version v1.0, 11 December 2026. Not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25105734 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25105735 .
 
+The results of this text and of a second one are brought together in [How many private messages does coordination require? Finite Signal Structures, Sharp Alphabet Bounds, and Decidability](https://github.com/tatashbar/how-many-private-messages-coordination), DOI 10.5281/zenodo.25579458.
+
 ## What this is
 
 A paper (`paper/finite_messages.pdf`, with its LaTeX source `paper/finite_messages.tex`) and the programs that
